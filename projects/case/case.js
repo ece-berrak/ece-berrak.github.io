@@ -101,10 +101,10 @@
     });
   });
   /* show a few pieces first; the rest on request, and Instagram for everything else */
-  var gal = $('.gal'), LIM = 8;
+  var gal = $('.gal'), LIM = 8, feedOnly = gal && gal.hidden && $('.feedwrap');
   if (gal && items.length) {
     var row = document.createElement('div'); row.className = 'galmore';
-    if (items.length > LIM) {
+    if (!feedOnly && items.length > LIM) {
       items.slice(LIM).forEach(function (it) { it.hidden = true; });
       var more = document.createElement('button'); more.type = 'button';
       more.textContent = 'Show all ' + items.length + ' pieces';
@@ -116,7 +116,7 @@
       a.target = '_blank'; a.rel = 'noopener'; a.textContent = '@' + gal.dataset.ig + ' on Instagram ↗';
       row.appendChild(a);
     }
-    if (row.children.length) gal.parentNode.insertBefore(row, gal.nextSibling);
+    if (row.children.length) { var anchor = feedOnly ? $('.feedwrap') : gal; anchor.parentNode.insertBefore(row, anchor.nextSibling); }
   }
   items.forEach(function (it) {
     var v = $('video', it);
@@ -176,8 +176,22 @@
     lb.addEventListener('close', function () { var vv = $('video', lb); if (vv) vv.pause(); });
   }
 
+  /* phone profile tabs: posts / reels / more */
+  $$('.phtabs').forEach(function (tb) {
+    var grid = tb.nextElementSibling, tbs = $$('button', tb);
+    var show = function (t) {
+      tbs.forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === t ? 'true' : 'false'); });
+      grid.classList.toggle('reels', t === 'reels');
+      $$('.fc', grid).forEach(function (c) { var k = c.dataset.k; c.hidden = !(t === 'grid' ? k !== 'x' : t === 'reels' ? k === 'r' : k === 'x'); });
+    };
+    tbs.forEach(function (x) { x.addEventListener('click', function () { show(x.dataset.t); }); });
+    show('grid');
+  });
   /* gallery view toggle + phone feed */
   var vt = $$('.viewtog button'), fw = $('.feedwrap');
+  if (fw && !vt.length) {
+    $$('.fc', fw).forEach(function (c) { c.addEventListener('click', function () { var it = items[+c.dataset.i]; if (it) { it.hidden = false; it.click(); } }); });
+  }
   if (vt.length && fw) {
     vt.forEach(function (b) {
       b.addEventListener('click', function () {
