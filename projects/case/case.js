@@ -104,7 +104,7 @@
   var gal = $('.gal'), LIM = 8, feedOnly = gal && gal.hidden && $('.feedwrap');
   if (gal && items.length) {
     var row = document.createElement('div'); row.className = 'galmore';
-    if (!feedOnly && items.length > LIM) {
+    if (!feedOnly && !gal.hasAttribute('data-all') && items.length > LIM) {
       items.slice(LIM).forEach(function (it) { it.hidden = true; });
       var more = document.createElement('button'); more.type = 'button';
       more.textContent = 'Show all ' + items.length + ' pieces';
