@@ -467,3 +467,29 @@ dialog.gs .gin{height:100%;display:flex;align-items:center;justify-content:cente
 .sitex li{font-size:15.5px;line-height:1.5;border-top:2px solid var(--fg);padding-top:14px}
 .sitex li b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:var(--dls);line-height:1.15;margin-bottom:6px}
 @media (max-width:860px){.site{grid-template-columns:1fr}.sph{max-width:300px;margin:0 auto;width:100%}.sitex ul{grid-template-columns:1fr}}
+
+/* shipped work blocks (Dec 2026): status chip, baseline numbers, search result, screenshots, email arc */
+.status{display:inline-block;font:600 12px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--accent2);color:var(--on-accent2);margin:0 0 14px 8px;transform:rotate(-2deg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.kpis div{border:2px solid currentColor;border-radius:var(--radius);padding:12px 14px}
+.kpis b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(24px,2.8vw,34px);letter-spacing:var(--dls);line-height:1.05}
+.kpis span{font:400 12px "JetBrains Mono",monospace;opacity:.8}
+.serpl{display:block;font:400 12px "JetBrains Mono",monospace;margin-top:18px;opacity:.85}
+.serp{background:#fff;color:#202124;border:1px solid #dadce0;border-radius:12px;padding:14px 16px;margin-top:8px;font-family:Arial,Helvetica,sans-serif;text-align:left}
+.serp .u{font-size:12px;color:#4d5156}
+.serp .t{font-size:18px;line-height:1.3;color:#1a0dab;margin:3px 0 4px}
+.serp .d{font-size:13.5px;line-height:1.5;color:#4d5156}
+.serp.old{opacity:.62}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;align-items:start;margin-top:30px}
+.shots.reels{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.shots figure{margin:0}
+.shots img,.shots video{display:block;width:100%;height:auto;border:var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow);background:#fff}
+.shots figcaption{font:400 12px "JetBrains Mono",monospace;margin-top:10px;opacity:.85;line-height:1.5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:30px}
+.duo .brsc{height:min(520px,62vh)}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.arc{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.arc li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;border-top:1.5px solid currentColor;padding-top:8px}
+.arc li b{font:600 12px "JetBrains Mono",monospace;white-space:nowrap}
+.capt{font:400 12px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;border:1.5px dashed currentColor;border-radius:10px;padding:12px 14px;margin-top:10px;opacity:.95}
+.capt.old{opacity:.6}
