@@ -176,6 +176,9 @@
     lb.addEventListener('close', function () { var vv = $('video', lb); if (vv) vv.pause(); });
   }
 
+  /* thumbnails elsewhere on the page that open a gallery item: data-open = index in the gallery */
+  $$('[data-open]').forEach(function (c) { c.addEventListener('click', function () { var it = items[+c.dataset.open]; if (it) { it.hidden = false; it.click(); } }); });
+
   /* phone profile tabs: posts / reels / more */
   $$('.phtabs').forEach(function (tb) {
     var grid = tb.nextElementSibling, tbs = $$('button', tb);
