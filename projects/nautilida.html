@@ -86,6 +86,20 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 .open-link:hover { color: var(--ink); border-color: var(--ink); }
 
+/* Launch video */
+.launch {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--pad);
+  border-top: 1px solid var(--rule);
+}
+.launch video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 32px;
+  border: 1.5px solid var(--ink); border-radius: 18px; background: var(--ink);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.launch .cap { margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-3); }
+
 /* Hero */
 .hero {
   max-width: var(--max);
@@ -471,6 +485,21 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
     <span><strong>Stack</strong> · Claude Code · HTML/CSS/JS · llms.txt · schema.org</span>
     <span><strong>Timeline</strong> · Site live in 3 weeks</span>
   </div>
+</section>
+
+<!-- Launch video -->
+<section class="launch reveal" id="launch-video">
+  <div class="sitemap-head">
+    <div>
+      <div class="section-num">00 · launch video</div>
+      <h2 class="section-h2">Meet Nauti in <em>90 seconds.</em></h2>
+    </div>
+    <p class="section-deck">The product launch video, now on the nautilida.ai homepage: the weekly loop, the manager view, coaching, the handover and the whiteboard, in one and a half minutes.</p>
+  </div>
+  <video controls playsinline preload="none" poster="../uploads/brands/nautilida/nauti-launch-poster.jpg">
+    <source src="../uploads/brands/nautilida/nauti-launch.mp4" type="video/mp4" />
+  </video>
+  <p class="cap">nautilida.ai · launch video · 1080p · 1:30</p>
 </section>
 
 <!-- Site map -->
