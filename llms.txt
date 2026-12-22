@@ -36,7 +36,7 @@ HubSpot, ActiveCampaign, Apollo.io, Clay, Instantly, Semrush, Google Analytics 4
 ## Pages
 
 - [Portfolio home](https://ece-berrak.github.io/): positioning, experience, work, writing and contact.
-- [Nautilida case study](https://ece-berrak.github.io/projects/nautilida.html): a B2B marketing site shipped end to end in three weeks, built for SEO, AEO and GEO.
+- [Nautilida case study](https://ece-berrak.github.io/projects/nautilida.html): the site and the revenue system behind it: positioning, content that answers buyer questions, free sales sheets, email templates, consent and lead routing.
 - [Off the clock](https://ece-berrak.github.io/off-the-clock.html): Berlin tech events, travel vlogs and two cats.
 
 ## Writing
