@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nautilida — Marketing site, end-to-end · Ece Berrak case study</title>
-<meta name="description" content="A case study of nautilida.ai: marketing surfaces, comparison pages, glossary, and a 7-chapter literacy microsite — designed and shipped end-to-end in Claude Code. Optimized for SEO, AEO, and GEO." />
+<title>Nautilida: the site and the revenue system behind it · Ece Berrak case study</title>
+<meta name="description" content="How Ece Berrak built the path from a buyer’s question to a sales conversation for nautilida.ai: positioning, content, free sales sheets, email templates, consent and lead routing." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -437,6 +437,29 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 /* Reveal animation */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.in { opacity: 1; transform: none; }
+
+/* Revenue system */
+.flow, .calls, .mails, .sheets { display: grid; gap: 14px; margin-top: 32px; }
+.flow { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); counter-reset: f; list-style: none; }
+.flow li { counter-increment: f; background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 22px; }
+.flow li::before { content: counter(f, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.flow h3, .calls h3 { font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; margin: 10px 0 6px; }
+.flow p, .calls p { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.sub { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin-top: clamp(48px, 6vw, 72px); }
+.sub em { font-family: var(--serif); font-weight: 400; }
+.sub + p { font-size: 17px; color: var(--ink-2); max-width: 62ch; margin-top: 10px; }
+.calls { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; }
+.calls div { border-top: 1px solid var(--rule-strong); padding: 6px 0 26px; }
+.sum { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; margin-top: 28px; padding: clamp(24px, 4vw, 44px); border: 1.5px solid var(--ink); border-radius: 18px; background: var(--lime); box-shadow: 6px 6px 0 0 var(--ink); }
+.sum b { display: block; font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -.04em; }
+.sum span { display: block; font-size: 16px; line-height: 1.4; margin-top: 8px; }
+.sum .big { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; font-weight: 600; letter-spacing: -.015em; margin: 0; }
+@media (min-width: 820px) { .sum { grid-template-columns: 1.5fr 1fr 1fr; } .mails { grid-template-columns: 1fr 1fr .56fr; align-items: start; } }
+.mails figure, .shot { margin: 0; } .mails img, .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 14px; background: #fff; }
+.shot { margin-top: 28px; } @media (max-width: 640px) { .shot img { height: 250px; object-fit: cover; object-position: left top; } } figcaption { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 12px; } figcaption b { color: var(--ink); }
+.sheets { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none; } .sheets img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.sheets span { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 10px; }
+.go { display: inline-block; margin-top: 30px; padding: 14px 22px; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 ::selection{background:#ffe14d;color:#0a0a0a}
 </style>
@@ -449,17 +472,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 <link rel="apple-touch-icon" href="https://ece-berrak.github.io/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ece Berrak">
-<meta property="og:title" content="Nautilida — Marketing site, end-to-end · Ece Berrak case study">
-<meta property="og:description" content="A case study of nautilida.ai: marketing surfaces, comparison pages, glossary, and a 7-chapter literacy microsite, designed and shipped end-to-end in Claude Code. Optimized for SEO, AEO, and GEO.">
+<meta property="og:title" content="Nautilida: the site and the revenue system behind it · Ece Berrak case study">
+<meta property="og:description" content="How Ece Berrak built the path from a buyer’s question to a sales conversation for nautilida.ai: positioning, content, free sales sheets, email templates, consent and lead routing.">
 <meta property="og:url" content="https://ece-berrak.github.io/projects/nautilida.html">
 <meta property="og:image" content="https://ece-berrak.github.io/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nautilida — Marketing site, end-to-end · Ece Berrak case study">
-<meta name="twitter:description" content="A case study of nautilida.ai: marketing surfaces, comparison pages, glossary, and a 7-chapter literacy microsite, designed and shipped end-to-end in Claude Code. Optimized for SEO, AEO, and GEO.">
+<meta name="twitter:title" content="Nautilida: the site and the revenue system behind it · Ece Berrak case study">
+<meta name="twitter:description" content="How Ece Berrak built the path from a buyer’s question to a sales conversation for nautilida.ai: positioning, content, free sales sheets, email templates, consent and lead routing.">
 <meta name="twitter:image" content="https://ece-berrak.github.io/assets/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Nautilida — Marketing site, end-to-end · Ece Berrak case study","description":"A case study of nautilida.ai: marketing surfaces, comparison pages, glossary, and a 7-chapter literacy microsite, designed and shipped end-to-end in Claude Code. Optimized for SEO, AEO, and GEO.","url":"https://ece-berrak.github.io/projects/nautilida.html","author":{"@type":"Person","@id":"https://ece-berrak.github.io/#ece","name":"Ece Berrak","url":"https://ece-berrak.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Nautilida: the site and the revenue system behind it · Ece Berrak case study","description":"How Ece Berrak built the path from a buyer’s question to a sales conversation for nautilida.ai: positioning, content, free sales sheets, email templates, consent and lead routing.","url":"https://ece-berrak.github.io/projects/nautilida.html","author":{"@type":"Person","@id":"https://ece-berrak.github.io/#ece","name":"Ece Berrak","url":"https://ece-berrak.github.io/"}}</script>
 </head>
 <body>
 
@@ -477,12 +500,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 <!-- Hero -->
 <section class="hero reveal">
   <div class="kicker">// nautilida · 2025 → 2026</div>
-  <h1>Nautilida<br/><em>marketing site, end-to-end.</em></h1>
-  <p class="hero-deck">A complete B2B marketing presence, designed, written, and shipped in Claude Code as a co-founder. Optimized for SEO, AEO, and GEO so AI answer engines cite the product by name.</p>
+  <h1>Nautilida<br/><em>the site, and the revenue system behind it.</em></h1>
+  <p class="hero-deck">I built the whole path from a buyer’s question to a sales conversation: positioning, content, free tools, emails, lists and the handover to sales.</p>
   <div class="hero-meta">
     <span><strong>Role</strong> · Co-founder & CEO · marketing lead</span>
-    <span><strong>Scope</strong> · Marketing site + microsite + content system</span>
-    <span><strong>Stack</strong> · Claude Code · HTML/CSS/JS · llms.txt · schema.org</span>
+    <span><strong>Scope</strong> · Positioning · site · content · email · lead routing</span>
+    <span><strong>Stack</strong> · Claude Code · Cloudflare · Brevo · Excel · schema.org</span>
     <span><strong>Timeline</strong> · Site live in 3 weeks</span>
   </div>
 </section>
@@ -502,11 +525,89 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   <p class="cap">nautilida.ai · launch video · 1080p · 1:30</p>
 </section>
 
+<!-- Revenue system -->
+<section class="launch reveal" id="revenue-system">
+  <div class="sitemap-head">
+    <div>
+      <div class="section-num">02 · the revenue system</div>
+      <h2 class="section-h2">From a buyer’s question <em>to a sales call.</em></h2>
+    </div>
+    <p class="section-deck">The pages are the visible part. My real work is what happens between them: who hears what, when, and what sales does next.</p>
+  </div>
+  <ol class="flow">
+    <li><h3>A buyer asks a question</h3><p>Nobody searches for “AI team lead”. They search for “a customer says a competitor is cheaper”. Every article answers one question like that, for Google and for AI answer engines.</p></li>
+    <li><h3>They get something that helps today</h3><p>Each article offers the one sheet that fits its topic. It works without our product, so people learn how we think before they ever see a demo.</p></li>
+    <li><h3>One field, one choice</h3><p>Only an email address. Marketing is a separate, unticked box, and it counts only after a click in the email.</p></li>
+    <li><h3>The email does a job</h3><p>The files arrive with three steps, one next action and a person to reply to. No image wall, no five buttons.</p></li>
+    <li><h3>Sales gets the context</h3><p>The team sees which page and which sheet brought the person. That tells you what they struggle with before the first call.</p></li>
+    <li><h3>The lists stay honest</h3><p>People who took a sheet, people who said yes to emails and people on the waitlist are three separate groups. Only those who said yes get marketing.</p></li>
+  </ol>
+
+  <h3 class="sub">The revenue logic <em>behind it.</em></h3>
+  <p>It’s built for companies that live on repeat orders: caterers, wholesalers, manufacturers. These are the decisions that shape it.</p>
+  <div class="calls">
+    <div><h3>Start with the customers you have</h3><p>A repeat customer rarely cancels. They just order less, and no pipeline report shows it. So the whole content plan starts with customers who go quiet, not with new leads.</p></div>
+    <div><h3>Rank by what you could lose</h3><p>The biggest account isn’t always the first call. The Monday sheet learns each customer’s own order rhythm, compares the last three months with the same months last year, and ranks by revenue at risk.</p></div>
+    <div><h3>Separate a leak from a slow season</h3><p>One product line falls and the rest is steady: probably a competitor. Everything falls together: probably their season. They need two different calls.</p></div>
+    <div><h3>Protect the margin before the price</h3><p>“You’re too expensive” gets questions first, then options: another product, a yearly volume, fewer deliveries. A discount comes last.</p></div>
+    <div><h3>Plan the handover before the rep leaves</h3><p>Rank the accounts, list the open promises, and set a date for every introduction. The history shouldn’t leave with a person.</p></div>
+    <div><h3>Say what the free tool can’t do</h3><p>Every sheet lists its limits: it doesn’t remember, remind or watch. It’s the honest version of a sales pitch, and it explains why the product exists.</p></div>
+  </div>
+
+  <h3 class="sub">Why a discount <em>comes last.</em></h3>
+  <p>An example from the price talk sheet: a product sells for 4.20, costs 2.90, and the customer buys 12,000 a year.</p>
+  <div class="sum">
+    <p class="big">A 10% discount sounds small. It takes a third of the profit.</p>
+    <div><b>−32%</b><span>profit a year, from 15,600 to 10,560</span></div>
+    <div><b>+48%</b><span>more volume needed just to get back to where you were</span></div>
+  </div>
+
+  <h3 class="sub">Orders in, <em>call list out.</em></h3>
+  <p>I designed the logic and built the Excel file with Claude Code. A sales team pastes its orders, and the list ranks itself.</p>
+  <figure class="shot"><img src="../uploads/brands/nautilida/excel-monday-list.webp" width="1840" height="488" loading="lazy" decoding="async" alt="The Monday call sheet in Excel: customers ranked by what the team could lose in a year, with the reason next to each name" /><figcaption>The Monday call sheet, with example data.</figcaption></figure>
+</section>
+
+<!-- Emails -->
+<section class="launch reveal" id="emails">
+  <div class="sitemap-head">
+    <div>
+      <div class="section-num">03 · email templates</div>
+      <h2 class="section-h2">Emails that <em>move the deal.</em></h2>
+    </div>
+    <p class="section-deck">Strategy, copy, design and code. Each email has one job, and the next step depends on what the person asked for.</p>
+  </div>
+  <div class="mails">
+    <figure><img src="../uploads/brands/nautilida/email-monday-call-sheet.webp" width="1360" height="2566" loading="lazy" decoding="async" alt="Email with the Monday call sheet: files attached, three steps, one next action" /><figcaption><b>They plan their week.</b> The next step is letting Nauti prepare the list.</figcaption></figure>
+    <figure><img src="../uploads/brands/nautilida/email-price-talk.webp" width="1360" height="2568" loading="lazy" decoding="async" alt="Email with the price talk sheet, including the confirmation for marketing emails" /><figcaption><b>They ticked the box.</b> The same email also asks them to confirm, so they don’t get two.</figcaption></figure>
+    <figure><img src="../uploads/brands/nautilida/email-phone.webp" width="780" height="3333" loading="lazy" decoding="async" alt="The same email on a phone" /><figcaption><b>On a phone.</b> Same order, readable text.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Free sheets -->
+<section class="launch reveal" id="free-sheets">
+  <div class="sitemap-head">
+    <div>
+      <div class="section-num">04 · free sheets</div>
+      <h2 class="section-h2">Six sheets sales teams <em>can use on Monday.</em></h2>
+    </div>
+    <p class="section-deck">Fillable PDFs, and Excel files that do the math. They’re sent by email from nautilida.ai.</p>
+  </div>
+  <ul class="sheets">
+    <li><img src="../uploads/brands/nautilida/sheet-leak-or-slowdown.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>Leak or slowdown?</span></li>
+    <li><img src="../uploads/brands/nautilida/sheet-monday-call-sheet.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>The Monday call sheet</span></li>
+    <li><img src="../uploads/brands/nautilida/sheet-price-talk.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>“You’re too expensive”</span></li>
+    <li><img src="../uploads/brands/nautilida/sheet-visit-prep.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>Visit prep and half-year review</span></li>
+    <li><img src="../uploads/brands/nautilida/sheet-account-handover.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>The account handover note</span></li>
+    <li><img src="../uploads/brands/nautilida/sheet-seasonal-orders.webp" width="527" height="682" loading="lazy" decoding="async" alt="" /><span>The seasonal order calendar</span></li>
+  </ul>
+  <a class="live-link go" href="https://nautilida.ai/free-resources" target="_blank" rel="noopener">Get a sheet at nautilida.ai ↗</a>
+</section>
+
 <!-- Visit -->
 <section class="launch reveal" id="visit">
   <div class="sitemap-head">
     <div>
-      <div class="section-num">02 · live site</div>
+      <div class="section-num">05 · live site</div>
       <h2 class="section-h2">See it live at <em>nautilida.ai.</em></h2>
     </div>
     <p class="section-deck">Click through the live site: features, platform, pricing and the free Account X-ray.</p>
