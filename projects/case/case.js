@@ -281,16 +281,16 @@
       $('#jprev').disabled = step === 0; $('#jnext').disabled = step === 3;
       if (step === 0) {
         tv.innerHTML = '<h4>Game night starts here.</h4><p>Room code, ready and waiting:</p>' + code() + '<p>Waiting for players…</p>';
-        ph.innerHTML = '<h4>Your phone</h4><p>Nothing to install. Point the camera at the TV.</p><button class="pbtn" type="button" data-go="1">Scan the TV →</button>';
+        ph.innerHTML = '<h4>Your phone</h4><p>Nothing to install. Point the camera at the TV.</p><button class="pbtn" type="button" data-go="1">Scan the TV</button>';
       } else if (step === 1) {
         tv.innerHTML = '<div class="tvrow">' + qr() + '<div><h4>Scan to join</h4><p>or open <b>qutum.app</b> and type</p>' + code() + '</div></div>';
-        ph.innerHTML = '<div class="view" aria-hidden="true"></div><p>Camera sees: <b>qutum.app · ' + CODE + '</b></p><button class="pbtn" type="button" data-go="2">Join the room →</button>';
+        ph.innerHTML = '<div class="view" aria-hidden="true"></div><p>Camera sees: <b>qutum.app · ' + CODE + '</b></p><button class="pbtn" type="button" data-go="2">Join the room</button>';
       } else if (step === 2) {
         tv.innerHTML = '<h4>' + (st.joined ? 'You are in, ' + esc(st.name || 'You') + '.' : 'Who is at the table?') + '</h4><p>' + (st.joined ? 'Your seat just lit up.' : 'Two friends are already in. Seats appear as phones join.') + '</p>' + seatsHtml(null);
         if (!st.joined) {
           ph.innerHTML = '<h4>Pick a name</h4><input id="pname" maxlength="12" placeholder="Your name" aria-label="Your name" value="' + esc(st.name) + '"><div class="swc" role="group" aria-label="Pick a colour">' + COLS.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (c === st.col) + '" style="background:' + c + '" aria-label="colour ' + c + '"></button>'; }).join('') + '</div><button class="pbtn" type="button" id="pjoin">Join</button>';
         } else {
-          ph.innerHTML = '<h4>You are in!</h4><p>Waiting for the host to pick a game.</p><button class="pbtn sec" type="button" data-go="3">Host picks a game →</button>';
+          ph.innerHTML = '<h4>You are in!</h4><p>Waiting for the host to pick a game.</p><button class="pbtn sec" type="button" data-go="3">Host picks a game</button>';
         }
       } else {
         if (!st.joined) { st.joined = true; if (!st.name) st.name = 'You'; }
@@ -344,7 +344,7 @@
     var drawSheet = function () {
       var g = cur, s = g.steps[curStep];
       sheet.style.setProperty('--ga', g.accent);
-      sheet.innerHTML = '<button class="gx" type="button" data-x>close ✕</button><div class="ban" style="background-image:url(' + g.h + ')"><span class="gg">' + esc(g.genre) + '</span></div><div class="gb"><div><h3>' + esc(g.title) + '</h3><p class="tl">' + esc(g.tagline) + '</p><p>' + esc(g.desc) + '</p><div class="pills"><span>' + g.min + '–' + esc(g.maxl) + ' players</span><span>' + (g.mins ? g.mins + ' min' : 'your pace') + '</span><span>age ' + esc(g.age) + '</span></div><a class="go" href="https://qutum.app/" target="_blank" rel="noopener">Play it at qutum.app ↗</a></div>' +
+      sheet.innerHTML = '<button class="gx" type="button" data-x>Close</button><div class="ban" style="background-image:url(' + g.h + ')"><span class="gg">' + esc(g.genre) + '</span></div><div class="gb"><div><h3>' + esc(g.title) + '</h3><p class="tl">' + esc(g.tagline) + '</p><p>' + esc(g.desc) + '</p><div class="pills"><span>' + g.min + '–' + esc(g.maxl) + ' players</span><span>' + (g.mins ? g.mins + ' min' : 'your pace') + '</span><span>age ' + esc(g.age) + '</span></div><a class="go" href="https://qutum.app/" target="_blank" rel="noopener">Play it at qutum.app ↗</a></div>' +
         '<div><div class="gsteps" role="tablist" aria-label="Round steps">' + g.steps.map(function (x, i) { return '<button type="button" role="tab" data-st="' + i + '" aria-selected="' + (i === curStep) + '">' + (i + 1) + ' ' + esc(x[0]) + '</button>'; }).join('') + '</div><div class="gstep"><b>' + esc(s[0]) + '</b>' + esc(s[1]) + '</div><div class="gphone">Your phone shows: <b>' + esc(g.phone) + '</b></div></div></div>';
     };
     shelf.forEach(function (c) {
