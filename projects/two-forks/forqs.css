@@ -1,4 +1,4 @@
-/* Two Forqs case in the language of twoforqs.app: white stage, ink outlines, one red, five pastels, tilted stickers, Plus Jakarta Sans only. */
+/* Two Forqs case in the language of twoforqs.app: white stage, ink outlines, one red, five pastels, plain red labels, Plus Jakarta Sans only. */
 :root{--pg:#fff;--fg:#16181b;--ink2:#16181b;--grey:#5f646b;--red:#e0383e;--red-d:#c62d33;--lime:#d4f54c;--lilac:#c9b8ff;--pink:#ff9ccb;--sky:#a3dcff;--sun:#ffd36b;--soft:#f6f6f7;
 --accent:#e0383e;--on-accent:#fff;--accent2:#d4f54c;--on-accent2:#16181b;--nav-bg:rgb(255 255 255/.94);--nav-fg:#16181b;--nav-line:0;--hero-bg:#fff;--hero-fg:#16181b;--band:#fff;--bandfg:#16181b;--card:#fff;--cardfg:#16181b;--card-on-band:#fff;--cardfg-on-band:#16181b;
 --card-border:1.5px solid #16181b;--radius:24px;--card-shadow:4px 5px 0 #16181b;--sw-shadow:3px 4px 0 #16181b;--sw-shadow-h:4px 7px 0 #16181b;--em-text:#16181b;--btn-bg:#fff;--btn-fg:#16181b;--btn-line:#16181b;--b-bg:#fff;--b-ink:#16181b;--b-dark:#16181b;--b-darkfg:#fff;--f:"Plus Jakarta Sans",system-ui,sans-serif}
@@ -10,8 +10,8 @@ nav.top{backdrop-filter:blur(10px)}nav.top .me{font-weight:800;letter-spacing:-.
 /* hero: centred, like the first screen of the site */
 .hero{text-align:center;padding-top:clamp(34px,5vw,60px)}.hero .stick,.hero .marq{display:none}
 .hero .kick{justify-content:center;flex-direction:column;gap:20px;margin-bottom:0}
-.hero .kick .mono{order:-1;font:800 15px/1 var(--f)!important;letter-spacing:-.01em!important;padding:9px 14px;border-radius:10px;background:var(--lilac);border:1.5px solid var(--ink2);box-shadow:2px 3px 0 var(--ink2);transform:rotate(-3deg)}
-.live{order:9;font:800 13px/1 var(--f)!important;background:var(--lime);color:var(--ink2);border:1.5px solid var(--ink2);box-shadow:2px 2px 0 var(--ink2);padding:8px 13px}.live b{background:var(--red)}
+.hero .kick .mono{order:-1;font:800 15px/1 var(--f)!important;letter-spacing:-.01em!important;color:var(--red);opacity:1}
+.live{order:9;font:700 14px/1 var(--f)!important;background:none;color:var(--grey);border:0;padding:0}.live b{display:none}
 .hero .kick .live{order:0;margin-top:0}
 h1{font-size:clamp(44px,8.2vw,100px);line-height:.98;letter-spacing:-.045em;margin:24px auto 0;max-width:12ch;text-wrap:balance}h1 em{background:none;color:inherit;transform:none;padding:0;display:inline}
 .hero p.lead{margin:22px auto 0;color:var(--grey);font-size:18px;max-width:58ch;opacity:1;text-wrap:pretty}
@@ -25,9 +25,10 @@ h1{font-size:clamp(44px,8.2vw,100px);line-height:.98;letter-spacing:-.045em;marg
 section.blk{padding:clamp(64px,8vw,104px) 0}
 .sh{flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:44px}.sh h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}.sh h2 em,.band .sh h2 em{color:inherit}.sh p{color:var(--grey);font-size:18px;max-width:58ch;opacity:1;text-wrap:pretty}
 section.band .sh p,section.band .note{color:var(--grey)}
-.tag,.status{font:800 14px/1 var(--f)!important;padding:9px 13px;border-radius:10px;border:1.5px solid var(--ink2);box-shadow:2px 3px 0 var(--ink2);color:var(--ink2);background:var(--lime);transform:rotate(-3deg);text-transform:lowercase;margin-bottom:22px;display:inline-block}
-.status{background:var(--sun);transform:rotate(2deg);margin-left:10px}
-#website .tag{background:var(--red);color:#fff}#discovery .tag{background:var(--sky)}#app .tag{background:var(--lime)}#trust .tag{background:var(--pink)}#tech .tag{background:var(--lilac)}
+.tag,.status{font:800 18px/1.2 var(--f)!important;letter-spacing:-.02em!important;padding:0;border:0;box-shadow:none;border-radius:0;background:none;color:var(--red);transform:none;text-transform:lowercase;margin-bottom:12px;display:inline-block}
+.status{color:var(--grey);margin-left:10px}
+#trust .tag{color:#ff8a8e}
+#forqmates .sitex{margin-top:28px}
 .card,.band .card{box-shadow:4px 5px 0 var(--ink2);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}.card h3{letter-spacing:-.035em}.card p,.card li{opacity:1;color:rgb(22 24 27/.86)}
 #discovery .chan .card:nth-child(1){--card:var(--lime)}#discovery .chan .card:nth-child(2){--card:var(--sky)}
 #reach .chan .card:nth-child(1){--card:var(--sun)}#reach .chan .card:nth-child(2){--card:var(--pink)}
