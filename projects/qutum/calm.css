@@ -137,3 +137,12 @@ section.next .row{background:#2f6bff;border-radius:36px;padding:clamp(40px,6vw,7
 .phg .fc img{object-fit:cover}
 @media (max-width:760px){.pfilm{border-radius:16px}.pfb svg{width:64px;height:64px;padding:18px}.pfb span{right:10px;bottom:10px;font-size:14px;padding:9px 13px}.nyb{border-radius:24px;padding:40px 18px}.nyg{grid-template-columns:1fr 1fr;gap:20px 12px}.nyi{border-radius:14px}.nyt b{font-size:14px}}
 .nyb h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}.nyb h2 em{font-style:normal}
+
+/* what your phone shows (2026-12-26): games and screens come from #psdata, a new game is one more entry there */
+.ps .tabs{margin:0 auto 22px;max-width:800px}.ps .pl{max-width:34em;min-height:3em;margin:0 auto 34px;text-align:center;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#38404d;text-wrap:balance}
+.psr{display:flex;justify-content:center;gap:clamp(16px,2.2vw,30px);list-style:none}
+.psr li{flex:0 1 214px;min-width:0;text-align:center}
+.psr img{display:block;width:100%;height:auto;aspect-ratio:390/760;border:8px solid #1b1d26;border-radius:34px;background:#1b1d26;box-shadow:0 44px 54px -34px rgba(24,28,40,.6)}
+.psr span{display:block;margin-top:18px;font-size:16px;font-weight:600;line-height:1.35;text-wrap:balance}
+@media(max-width:820px){.ps .tabs{max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(clamp(20px,4vw,40px)*-1);padding-inline:clamp(20px,4vw,40px)}.ps .tabs::-webkit-scrollbar{display:none}.ps .tabs button{flex:none}
+.psr{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(clamp(20px,4vw,40px)*-1);padding:0 clamp(20px,4vw,40px) 46px;scroll-padding-inline:clamp(20px,4vw,40px)}.psr::-webkit-scrollbar{display:none}.psr li{flex:0 0 min(64vw,240px);scroll-snap-align:start}}

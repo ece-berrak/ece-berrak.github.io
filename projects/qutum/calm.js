@@ -22,3 +22,29 @@
   b.onclick = function () { sound = true; w.classList.remove('auto'); w.classList.add('on'); v.loop = false; v.muted = false; v.controls = true; try { v.currentTime = 0; } catch (e) {} v.play(); v.focus(); };
   v.addEventListener('ended', function () { sound = false; calm = true; v.controls = false; w.classList.remove('on'); v.load(); });
 })();
+// What your phone shows: pick a game, see its screens. All content sits in #psdata.
+(function () {
+  var box = document.getElementById('ps'), d = document.getElementById('psdata'); if (!box || !d) return;
+  var games = JSON.parse(d.textContent), P = '../../uploads/brands/qutum/phones/';
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  var tabs = el('div', 'tabs'), line = el('p', 'pl'), row = el('ul', 'psr');
+  tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Pick a game');
+  row.id = 'pspanel'; line.setAttribute('aria-live', 'polite');
+  function show(i, focus) {
+    [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    var g = games[i], b = tabs.children[i]; line.textContent = g.p; row.textContent = ''; row.scrollLeft = 0;
+    g.s.forEach(function (s) {
+      var li = el('li'), im = el('img'); im.width = 390; im.height = 760; im.loading = 'lazy'; im.alt = g.t + ' on a phone: ' + s[1]; im.src = P + g.f + '-' + s[0] + '.webp';
+      li.appendChild(im); li.appendChild(el('span', '', s[1])); row.appendChild(li);
+    });
+    if (focus) b.focus({ preventScroll: true });
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: focus === undefined ? 'auto' : 'smooth' });
+  }
+  games.forEach(function (g, i) {
+    var b = el('button', '', g.t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'pspanel');
+    b.onclick = function () { show(i, true); };
+    b.onkeydown = function (e) { var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { e.preventDefault(); show((i + n + games.length) % games.length, true); } };
+    tabs.appendChild(b);
+  });
+  box.appendChild(tabs); box.appendChild(line); box.appendChild(row); show(0);
+})();
