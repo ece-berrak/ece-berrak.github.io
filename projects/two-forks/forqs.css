@@ -62,3 +62,13 @@ section.band .sh p,section.band .note{color:var(--grey)}
 .sw-demo>*,.eat .grid>*,.matchbox>*{min-width:0}
 @media(max-width:480px){.matchbox{padding:16px;gap:14px;flex-wrap:wrap}.matchbox .mini,.matchbox div{max-width:100%;min-width:0}}
 .matchbox{border-width:1.5px;box-shadow:4px 5px 0 var(--ink2)}.matchbox .shared{flex-wrap:wrap}.matchbox .shared img{border-width:1.5px}
+/* the promo films (2026-12-26) */
+.films{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,276px);gap:clamp(28px,4vw,56px);align-items:center;max-width:1160px;margin:0 auto}
+.films figure{margin:0}.films figcaption{margin-top:16px;text-align:center;font-size:15px;color:var(--grey)}
+.films .brw,.films .sph{border:1.5px solid var(--ink2);box-shadow:4px 5px 0 var(--ink2)}.films .brw{border-radius:24px}.films .sph{border-width:8px;border-radius:40px;max-width:276px;margin:0 auto}
+.fv{position:relative;background:#fff}.fv video{display:block;width:100%;height:auto;cursor:pointer}
+.fv button{font:700 14px/1 var(--f);cursor:pointer;border:1.5px solid var(--ink2);background:#fff;color:var(--ink2);border-radius:99px}
+.fv .pl{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:3px 4px 0 var(--ink2)}.fv .pl svg{width:30px;height:30px;fill:currentColor}.fv.on .pl{display:none}
+.fv .so{position:absolute;right:14px;bottom:14px;padding:12px 16px}.fv .so[aria-pressed=true]{background:var(--lime)}.films .t .so{right:50%;transform:translateX(50%);white-space:nowrap}
+.films+.note{text-align:center;margin-inline:auto}
+@media(max-width:860px){.films{grid-template-columns:minmax(0,1fr)}.fv .so{right:10px;bottom:10px;padding:11px 14px}}
