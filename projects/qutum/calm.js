@@ -27,12 +27,14 @@
   var box = document.getElementById('ps'), d = document.getElementById('psdata'); if (!box || !d) return;
   var games = JSON.parse(d.textContent), P = '../../uploads/brands/qutum/phones/';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
-  var tabs = el('div', 'tabs'), line = el('p', 'pl'), row = el('ul', 'psr'), tv = el('figure', 'pst');
+  var tabs = el('div', 'tabs'), line = el('p', 'pl'), row = el('ul', 'psr'), tv = el('figure', 'pst'), go = el('p', 'psg'), ga = el('a', 'tlink');
+  var K = { 'last-signal': 'signal', saltwind: 'saltwind', 'night-ops': 'nightops', 'fog-harbour': 'knock', 'where-was-this': 'where', qonfetti: 'qonfetti', 'seven-crowns': 'crowns', 'rent-day': 'bazaar', underworld: 'underworld', 'bull-run': 'bullrun' };
+  ga.target = '_blank'; ga.rel = 'noopener'; go.appendChild(ga);
   tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Pick a game');
   row.id = 'pspanel'; line.setAttribute('aria-live', 'polite');
   function show(i, focus) {
     [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
-    var g = games[i], b = tabs.children[i]; line.textContent = g.p; row.textContent = ''; row.scrollLeft = 0; tv.textContent = ''; tv.hidden = !g.tv;
+    var g = games[i], b = tabs.children[i]; ga.textContent = 'Play ' + g.t + ' ↗'; ga.href = 'https://play.qutum.app/?lang=en&view=detail&g=' + K[g.f]; line.textContent = g.p; row.textContent = ''; row.scrollLeft = 0; tv.textContent = ''; tv.hidden = !g.tv;
     if (g.tv) { var ti = el('img'); ti.width = 1600; ti.height = 900; ti.loading = 'lazy'; ti.alt = g.t + ' on the TV'; ti.src = P + g.f + '-tv.webp'; tv.appendChild(ti); tv.appendChild(el('figcaption', '', g.tv)); }
     g.s.forEach(function (s) {
       var li = el('li'), im = el('img'); im.width = 390; im.height = 760; im.loading = 'lazy'; im.alt = g.t + ' on a phone: ' + s[1]; im.src = P + g.f + '-' + s[0] + '.webp';
@@ -47,5 +49,5 @@
     b.onkeydown = function (e) { var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { e.preventDefault(); show((i + n + games.length) % games.length, true); } };
     tabs.appendChild(b);
   });
-  box.appendChild(tabs); box.appendChild(line); box.appendChild(tv); box.appendChild(row); show(0);
+  box.appendChild(tabs); box.appendChild(line); box.appendChild(tv); box.appendChild(row); box.appendChild(go); show(0);
 })();
