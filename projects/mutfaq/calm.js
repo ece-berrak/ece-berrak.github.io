@@ -23,3 +23,7 @@
   [].forEach.call(b, function (e) { e.onclick = function () { u.scrollTo({ left: (at() + +e.dataset.d) * u.clientWidth, behavior: 'smooth' }); }; });
   u.addEventListener('scroll', set, { passive: true }); set();
 })();
+// A highlight frame opens its highlight at that frame (case.js has already opened the lightbox).
+[].forEach.call(document.querySelectorAll('[data-frame]'), function (b) {
+  b.addEventListener('click', function () { var s = document.querySelector('dialog.lb .slider'); if (s) s._go(+b.dataset.frame); });
+});
