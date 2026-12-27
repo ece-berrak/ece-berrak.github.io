@@ -77,3 +77,12 @@ section.band .sh p,section.band .note{color:var(--grey)}
 .duel .sph{width:100%;max-width:276px;margin:0 auto;border:8px solid var(--ink2);border-radius:40px;box-shadow:4px 5px 0 var(--ink2)}.duel .so{top:14px;right:14px;bottom:auto;white-space:nowrap}
 .duel h3{font:800 clamp(28px,3.4vw,42px)/1.08 var(--f);letter-spacing:-.045em;text-wrap:balance}.duel p{margin-top:16px;font-size:17px;line-height:1.55;text-wrap:pretty}.duel .cap{font-size:15px;color:var(--grey)}
 @media(max-width:860px){.duel{grid-template-columns:minmax(0,1fr)}}
+/* plain posts that match the site (2026-12-27) */
+.plain{margin-top:clamp(64px,8vw,104px)}.pb{max-width:960px;margin:0 auto;text-align:center}.pb+.pb{margin-top:clamp(52px,6vw,80px)}
+.pb h3{font:800 clamp(24px,2.8vw,34px)/1.1 var(--f);letter-spacing:-.04em;text-wrap:balance}.pb>p{margin:12px auto 24px;max-width:58ch;font-size:17px;color:var(--grey);text-wrap:pretty}
+.pstrip{display:grid;gap:16px}.s6{grid-template-columns:repeat(3,minmax(0,1fr))}.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pmix{display:grid;grid-template-columns:minmax(0,1280fr) minmax(0,1280fr) minmax(0,900fr);gap:16px}
+.plain img,.plain video{display:block;width:100%;height:auto;border:1.5px solid #ececee;border-radius:20px;background:#fff}
+.plain .note{margin-top:32px}
+@media(max-width:700px){.pstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.pstrip img{flex:0 0 74%;width:74%;scroll-snap-align:start}
+.pmix{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pmix video{grid-column:1/-1;max-width:276px;margin:8px auto 0}}
